@@ -1,4 +1,4 @@
-/* A Fibra · hoja de estilos (v6, según el dossier corporativo 1.0 de octubre de 2026)
+/* A Fibra · hoja de estilos (v6.1, según el dossier corporativo 1.0 de octubre de 2026)
    Colores: verde prado (principal), azul cantábrico (secundario), ámbar eléctrico (solo marca),
    carbón cálido (texto) y crudo lana (fondo). Tipografías: Bricolage Grotesque (titulares) y
    Source Sans 3 (texto), servidas desde la propia web.
@@ -27,6 +27,8 @@
   /* pie (negativo sobre verde) */
   --pie:#2f6b4f; --sobre-pie:#f4efe6; --sobre-pie-2:#cfe0d5; --linea-pie:rgba(244,239,230,.22);
   --aviso-fondo:#fff3cf; --aviso-texto:#664400; --pendiente:#9a5b00; --pendiente-pie:#ffd98a; --error:#b3261e;
+  /* formulario (negativo sobre azul): campos */
+  --campo:#f4efe6; --campo-texto:#2b2b2a; --campo-borde:#f4efe6; --campo-borde-2:#ffffff;
   --sombra:rgba(43,43,42,.10); --sombra-2:rgba(43,43,42,.22);
   --ancho:1120px;
   color-scheme:light;
@@ -45,6 +47,7 @@
   --piedra:#3a3833; --roca:#2e2d29; --barco1:#2f6585; --barco2:#3f7a5c; --horreo:#6f9c83; --horreo-hueco:#1d2520;
   --pie:#173326; --sobre-pie-2:#b9cfc1;
   --aviso-fondo:#3a2d0c; --aviso-texto:#ffd98a; --pendiente:#ffc766; --error:#ff9b8f;
+  --campo:#0f2733; --campo-texto:#f4efe6; --campo-borde:rgba(244,239,230,.45); --campo-borde-2:rgba(244,239,230,.8);
   --sombra:rgba(0,0,0,.4); --sombra-2:rgba(0,0,0,.6); color-scheme:dark}}
 :root[data-theme="dark"]{
   --papel:#191a18; --niebla:#1f201d; --superficie:#242521; --tinta:#f4efe6; --tinta-2:#c7bfb1; --linea:#34352f;
@@ -60,6 +63,7 @@
   --piedra:#3a3833; --roca:#2e2d29; --barco1:#2f6585; --barco2:#3f7a5c; --horreo:#6f9c83; --horreo-hueco:#1d2520;
   --pie:#173326; --sobre-pie-2:#b9cfc1;
   --aviso-fondo:#3a2d0c; --aviso-texto:#ffd98a; --pendiente:#ffc766; --error:#ff9b8f;
+  --campo:#0f2733; --campo-texto:#f4efe6; --campo-borde:rgba(244,239,230,.45); --campo-borde-2:rgba(244,239,230,.8);
   --sombra:rgba(0,0,0,.4); --sombra-2:rgba(0,0,0,.6); color-scheme:dark}
 
 *,*::before,*::after{box-sizing:border-box}
@@ -246,6 +250,7 @@ section[id]{scroll-margin-top:56px}
 .campo{display:flex;flex-direction:column;gap:7px;min-width:0}
 .campo.ancho{grid-column:1/-1}
 label,legend{font-weight:600}
+legend{padding:0}
 .ayuda{font-size:.95rem;color:var(--tinta-2)}
 input[type=text],input[type=tel]{font:inherit;color:var(--tinta);background:var(--papel);border:1.5px solid var(--linea);border-radius:10px;min-height:52px;padding:10px 16px;width:100%;transition:border-color .15s,box-shadow .15s}
 input[type=text]:hover,input[type=tel]:hover{border-color:var(--tinta-2)}
@@ -267,6 +272,27 @@ fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:10px
 .resultado{grid-column:1/-1;border-top:1px solid var(--linea);padding-top:20px;display:flex;flex-direction:column;gap:14px}
 .resultado pre{white-space:pre-wrap;font:inherit;background:var(--niebla);border-radius:12px;padding:16px;margin:0}
 .resultado .acciones{justify-content:flex-start;align-items:center}
+/* El formulario va en negativo sobre azul cantábrico, el mismo de «Así trabajamos», para que destaque.
+   Texto y botón en crudo; los campos, en crudo (de noche, hundidos); el ámbar marca lo elegido y el foco. */
+.formulario{background:var(--banda);border-color:var(--banda);color:#f4efe6}
+.formulario .ayuda{color:#c9d9e0}
+.formulario .pendiente{color:var(--pendiente-pie)}
+.formulario .error{color:#ffb4a8}
+.formulario a:not(.btn){color:inherit}
+.formulario a:not(.btn):hover{color:#fff}
+.formulario :focus-visible,.formulario .chip input:focus-visible+span{outline-color:var(--ambar)}
+.formulario input[type=text],.formulario input[type=tel]{background:var(--campo);color:var(--campo-texto);border-color:var(--campo-borde)}
+.formulario input[type=text]:hover,.formulario input[type=tel]:hover,.formulario input[type=text]:focus,.formulario input[type=tel]:focus{border-color:var(--campo-borde-2);box-shadow:none}
+.formulario .chip span{background:transparent;border-color:rgba(244,239,230,.55)}
+.formulario .chip input:hover+span{border-color:#f4efe6}
+.formulario .chip input:checked+span{background:var(--ambar);border-color:var(--ambar);color:#2b2b2a}
+.formulario .casilla input{accent-color:var(--ambar)}
+.formulario .btn{background:#f4efe6;border-color:#f4efe6;color:var(--banda)}
+.formulario .btn:hover{background:#fff;border-color:#fff;color:var(--banda)}
+.formulario .btn.sec{background:transparent;border-color:#f4efe6;color:#f4efe6}
+.formulario .btn.sec:hover{background:#f4efe6;border-color:#f4efe6;color:var(--banda)}
+.formulario .resultado{border-top-color:rgba(244,239,230,.28)}
+.formulario .resultado pre{background:var(--campo);color:var(--campo-texto);border:1.5px solid var(--campo-borde)}
 
 /* Preguntas: el título a un lado y las respuestas al otro */
 .dos .cabeza{margin-bottom:0;position:sticky;top:104px}
